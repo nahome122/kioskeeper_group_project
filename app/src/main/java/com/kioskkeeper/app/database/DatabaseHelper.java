@@ -478,6 +478,29 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return 0.0;
     }
 
+    public double getTotalPaidSum() {
+        String sql = "SELECT SUM(amount) FROM " + TABLE_PAYMENTS;
+        try (Cursor cursor = getData(sql, null)) {
+            if (cursor != null && cursor.moveToFirst()) {
+                return cursor.getDouble(0);
+            }
+        }
+        return 0.0;
+    }
+
+    public long addManualCredit(long customerId, double amount) {
+        if (customerId <= 0 || amount <= 0) return -1;
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put("customer_id", customerId);
+        cv.put("total_amount", amount);
+        cv.put("paid_amount", 0.0);
+        cv.put("remaining_amount", amount);
+        cv.put("credit_date", String.valueOf(System.currentTimeMillis()));
+        cv.put("status", "UNPAID");
+        return db.insert(TABLE_CREDITS, null, cv);
+    }
+
     // Sales & Transactions
 
     public boolean recordSaleTransaction(SaleEntity sale, List<SaleItemEntity> items) {

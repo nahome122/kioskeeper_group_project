@@ -52,6 +52,7 @@ public class KioskRepository {
     private final MutableLiveData<Integer> totalStockCount = new MutableLiveData<>(0);
     private final MutableLiveData<Integer> customerCount = new MutableLiveData<>(0);
     private final MutableLiveData<Double> totalDebtSum = new MutableLiveData<>(0.0);
+    private final MutableLiveData<Double> totalPaidSum = new MutableLiveData<>(0.0);
     private final MutableLiveData<List<SaleEntity>> recentSales = new MutableLiveData<>();
 
     public KioskRepository(Application application) {
@@ -110,6 +111,7 @@ public class KioskRepository {
             totalStockCount.postValue(productDAO.getTotalStockCount());
             customerCount.postValue(customerDAO.getCustomerCount());
             totalDebtSum.postValue(customerDAO.getTotalDebtSum());
+            totalPaidSum.postValue(dbHelper.getTotalPaidSum());
             recentSales.postValue(toSaleEntityList(saleDAO.getRecentSales(10)));
         });
     }
@@ -186,10 +188,26 @@ public class KioskRepository {
         return totalDebtSum;
     }
 
+    public LiveData<Double> getTotalPaidSum() {
+        return totalPaidSum;
+    }
+
     public void insertCustomer(CustomerEntity customer) {
         executor.execute(() -> {
             customerDAO.insert(customer);
             refreshAllData();
+        });
+    }
+
+    public void addManualCredit(long customerId, double amount, Runnable onSuccess, Runnable onError) {
+        executor.execute(() -> {
+            long id = dbHelper.addManualCredit(customerId, amount);
+            if (id != -1) {
+                refreshAllData();
+                if (onSuccess != null) onSuccess.run();
+            } else {
+                if (onError != null) onError.run();
+            }
         });
     }
 
@@ -198,6 +216,18 @@ public class KioskRepository {
             boolean success = paymentDAO.recordPaymentTransaction(customerId, amount, method, note);
             if (success) {
                 refreshAllData();
+            }
+        });
+    }
+
+    public void recordPayment(long customerId, double amount, String method, String note, Runnable onSuccess, androidx.core.util.Consumer<String> onError) {
+        executor.execute(() -> {
+            boolean success = paymentDAO.recordPaymentTransaction(customerId, amount, method, note);
+            if (success) {
+                refreshAllData();
+                if (onSuccess != null) onSuccess.run();
+            } else {
+                if (onError != null) onError.accept("Payment failed. Amount may exceed remaining debt or no unpaid credit found.");
             }
         });
     }
