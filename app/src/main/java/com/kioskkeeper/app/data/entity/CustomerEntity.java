@@ -1,67 +1,21 @@
 package com.kioskkeeper.app.data.entity;
 
-import androidx.annotation.NonNull;
-import androidx.room.Entity;
-import androidx.room.PrimaryKey;
+import com.kioskkeeper.app.models.Customer;
 
-@Entity(tableName = "customers")
-public class CustomerEntity {
+public class CustomerEntity extends Customer {
 
-    @PrimaryKey(autoGenerate = true)
-    private long id;
-
-    @NonNull
-    private String name;
-
-    private String phone;
-    private String address;
-    private double totalDebt;
-
-    public CustomerEntity(@NonNull String name, String phone, String address, double totalDebt) {
-        this.name = name;
-        this.phone = phone;
-        this.address = address;
-        this.totalDebt = totalDebt;
+    public CustomerEntity() {
     }
 
-    public long getId() {
-        return id;
+    public CustomerEntity(String name, String phone, String address, double totalDebt) {
+        super(name, phone, address, totalDebt);
     }
 
-    public void setId(long id) {
-        this.id = id;
+    public CustomerEntity(long id, String name, String phone, String address) {
+        super((int) id, name, phone, address, 0.0);
     }
 
-    @NonNull
-    public String getName() {
-        return name;
-    }
-
-    public void setName(@NonNull String name) {
-        this.name = name;
-    }
-
-    public String getPhone() {
-        return phone;
-    }
-
-    public void setPhone(String phone) {
-        this.phone = phone;
-    }
-
-    public String getAddress() {
-        return address;
-    }
-
-    public void setAddress(String address) {
-        this.address = address;
-    }
-
-    public double getTotalDebt() {
-        return totalDebt;
-    }
-
-    public void setTotalDebt(double totalDebt) {
-        this.totalDebt = totalDebt;
+    public CustomerEntity(long id, String name, String phone, String address, double totalDebt) {
+        super((int) id, name, phone, address, totalDebt);
     }
 }

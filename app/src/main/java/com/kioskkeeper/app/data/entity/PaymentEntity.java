@@ -1,45 +1,23 @@
 package com.kioskkeeper.app.data.entity;
 
-import androidx.room.Entity;
-import androidx.room.ForeignKey;
-import androidx.room.Index;
-import androidx.room.PrimaryKey;
+import com.kioskkeeper.app.models.Payment;
 
-@Entity(
-    tableName = "payments",
-    foreignKeys = @ForeignKey(
-        entity = CustomerEntity.class,
-        parentColumns = "id",
-        childColumns = "customerId",
-        onDelete = ForeignKey.CASCADE
-    ),
-    indices = {@Index("customerId")}
-)
-public class PaymentEntity {
-
-    @PrimaryKey(autoGenerate = true)
-    private long id;
+public class PaymentEntity extends Payment {
 
     private long customerId;
-    private long timestamp;
-    private double amountPaid;
     private String paymentMethod;
-    private String note;
 
-    public PaymentEntity(long customerId, long timestamp, double amountPaid, String paymentMethod, String note) {
+    public PaymentEntity() {
+    }
+
+    public PaymentEntity(long customerId, double amountPaid, String paymentMethod, String note) {
+        super(0, amountPaid, String.valueOf(System.currentTimeMillis()), note);
         this.customerId = customerId;
-        this.timestamp = timestamp;
-        this.amountPaid = amountPaid;
         this.paymentMethod = paymentMethod;
-        this.note = note;
     }
 
-    public long getId() {
-        return id;
-    }
-
-    public void setId(long id) {
-        this.id = id;
+    public PaymentEntity(long id, long creditId, double amount, String paymentDate, String note) {
+        super((int) id, (int) creditId, amount, paymentDate, note);
     }
 
     public long getCustomerId() {
@@ -50,35 +28,11 @@ public class PaymentEntity {
         this.customerId = customerId;
     }
 
-    public long getTimestamp() {
-        return timestamp;
-    }
-
-    public void setTimestamp(long timestamp) {
-        this.timestamp = timestamp;
-    }
-
-    public double getAmountPaid() {
-        return amountPaid;
-    }
-
-    public void setAmountPaid(double amountPaid) {
-        this.amountPaid = amountPaid;
-    }
-
     public String getPaymentMethod() {
         return paymentMethod;
     }
 
     public void setPaymentMethod(String paymentMethod) {
         this.paymentMethod = paymentMethod;
-    }
-
-    public String getNote() {
-        return note;
-    }
-
-    public void setNote(String note) {
-        this.note = note;
     }
 }

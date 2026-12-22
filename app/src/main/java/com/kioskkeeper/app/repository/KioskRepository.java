@@ -3,140 +3,288 @@ package com.kioskkeeper.app.repository;
 import android.app.Application;
 
 import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
 
-import com.kioskkeeper.app.data.dao.CategoryDao;
-import com.kioskkeeper.app.data.dao.CustomerDao;
-import com.kioskkeeper.app.data.dao.PaymentDao;
-import com.kioskkeeper.app.data.dao.ProductDao;
-import com.kioskkeeper.app.data.dao.SaleDao;
-import com.kioskkeeper.app.data.database.AppDatabase;
+import com.kioskkeeper.app.dao.CategoryDAO;
+import com.kioskkeeper.app.dao.CreditDAO;
+import com.kioskkeeper.app.dao.CustomerDAO;
+import com.kioskkeeper.app.dao.PaymentDAO;
+import com.kioskkeeper.app.dao.ProductDAO;
+import com.kioskkeeper.app.dao.SaleDAO;
+import com.kioskkeeper.app.dao.SaleItemDAO;
+import com.kioskkeeper.app.dao.SettingDAO;
 import com.kioskkeeper.app.data.entity.CategoryEntity;
 import com.kioskkeeper.app.data.entity.CustomerEntity;
-import com.kioskkeeper.app.data.entity.PaymentEntity;
 import com.kioskkeeper.app.data.entity.ProductEntity;
 import com.kioskkeeper.app.data.entity.SaleEntity;
 import com.kioskkeeper.app.data.entity.SaleItemEntity;
+import com.kioskkeeper.app.database.DatabaseHelper;
+import com.kioskkeeper.app.models.Category;
+import com.kioskkeeper.app.models.Customer;
+import com.kioskkeeper.app.models.Product;
+import com.kioskkeeper.app.models.Sale;
+import com.kioskkeeper.app.models.SaleItem;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class KioskRepository {
 
-    private final ProductDao productDao;
-    private final CategoryDao categoryDao;
-    private final CustomerDao customerDao;
-    private final SaleDao saleDao;
-    private final PaymentDao paymentDao;
+    private final DatabaseHelper dbHelper;
+    private final CategoryDAO categoryDAO;
+    private final ProductDAO productDAO;
+    private final CustomerDAO customerDAO;
+    private final SaleDAO saleDAO;
+    private final SaleItemDAO saleItemDAO;
+    private final CreditDAO creditDAO;
+    private final PaymentDAO paymentDAO;
+    private final SettingDAO settingDAO;
+
+    private final ExecutorService executor;
+
+    // LiveData cache for MVVM UI observing
+    private final MutableLiveData<List<ProductEntity>> allProducts = new MutableLiveData<>();
+    private final MutableLiveData<List<CategoryEntity>> allCategories = new MutableLiveData<>();
+    private final MutableLiveData<List<CustomerEntity>> allCustomers = new MutableLiveData<>();
+    private final MutableLiveData<List<CustomerEntity>> indebtedCustomers = new MutableLiveData<>();
+    private final MutableLiveData<Integer> totalStockCount = new MutableLiveData<>(0);
+    private final MutableLiveData<Integer> customerCount = new MutableLiveData<>(0);
+    private final MutableLiveData<Double> totalDebtSum = new MutableLiveData<>(0.0);
+    private final MutableLiveData<List<SaleEntity>> recentSales = new MutableLiveData<>();
 
     public KioskRepository(Application application) {
-        AppDatabase db = AppDatabase.getInstance(application);
-        productDao = db.productDao();
-        categoryDao = db.categoryDao();
-        customerDao = db.customerDao();
-        saleDao = db.saleDao();
-        paymentDao = db.paymentDao();
+        dbHelper = DatabaseHelper.getInstance(application);
+        categoryDAO = new CategoryDAO(dbHelper);
+        productDAO = new ProductDAO(dbHelper);
+        customerDAO = new CustomerDAO(dbHelper);
+        saleDAO = new SaleDAO(dbHelper);
+        saleItemDAO = new SaleItemDAO(dbHelper);
+        creditDAO = new CreditDAO(dbHelper);
+        paymentDAO = new PaymentDAO(dbHelper);
+        settingDAO = new SettingDAO(dbHelper);
+
+        executor = Executors.newFixedThreadPool(4);
+        refreshAllData();
+    }
+
+    public CategoryDAO getCategoryDAO() {
+        return categoryDAO;
+    }
+
+    public ProductDAO getProductDAO() {
+        return productDAO;
+    }
+
+    public CustomerDAO getCustomerDAO() {
+        return customerDAO;
+    }
+
+    public SaleDAO getSaleDAO() {
+        return saleDAO;
+    }
+
+    public SaleItemDAO getSaleItemDAO() {
+        return saleItemDAO;
+    }
+
+    public CreditDAO getCreditDAO() {
+        return creditDAO;
+    }
+
+    public PaymentDAO getPaymentDAO() {
+        return paymentDAO;
+    }
+
+    public SettingDAO getSettingDAO() {
+        return settingDAO;
+    }
+
+    public void refreshAllData() {
+        executor.execute(() -> {
+            allProducts.postValue(toProductEntityList(productDAO.getAll()));
+            allCategories.postValue(toCategoryEntityList(categoryDAO.getAll()));
+            allCustomers.postValue(toCustomerEntityList(customerDAO.getAll()));
+            indebtedCustomers.postValue(toCustomerEntityList(customerDAO.getIndebtedCustomers()));
+            totalStockCount.postValue(productDAO.getTotalStockCount());
+            customerCount.postValue(customerDAO.getCustomerCount());
+            totalDebtSum.postValue(customerDAO.getTotalDebtSum());
+            recentSales.postValue(toSaleEntityList(saleDAO.getRecentSales(10)));
+        });
     }
 
     // Product & Inventory
+
     public LiveData<List<ProductEntity>> getAllProducts() {
-        return productDao.getAllProducts();
+        return allProducts;
     }
 
     public LiveData<List<ProductEntity>> searchProducts(String query) {
-        return productDao.searchProducts(query);
+        MutableLiveData<List<ProductEntity>> searchResult = new MutableLiveData<>();
+        executor.execute(() -> {
+            searchResult.postValue(toProductEntityList(productDAO.search(query)));
+        });
+        return searchResult;
     }
 
     public LiveData<Integer> getTotalStockCount() {
-        return productDao.getTotalStockCount();
+        return totalStockCount;
     }
 
     public void insertProduct(ProductEntity product) {
-        AppDatabase.databaseWriteExecutor.execute(() -> productDao.insert(product));
+        executor.execute(() -> {
+            productDAO.insert(product);
+            refreshAllData();
+        });
     }
 
     public void updateProduct(ProductEntity product) {
-        AppDatabase.databaseWriteExecutor.execute(() -> productDao.update(product));
+        executor.execute(() -> {
+            productDAO.update(product);
+            refreshAllData();
+        });
     }
 
     public void deleteProduct(ProductEntity product) {
-        AppDatabase.databaseWriteExecutor.execute(() -> productDao.delete(product));
+        executor.execute(() -> {
+            if (product != null) {
+                productDAO.delete(product.getId());
+                refreshAllData();
+            }
+        });
     }
 
     // Categories
+
     public LiveData<List<CategoryEntity>> getAllCategories() {
-        return categoryDao.getAllCategories();
+        return allCategories;
     }
 
     public void insertCategory(CategoryEntity category) {
-        AppDatabase.databaseWriteExecutor.execute(() -> categoryDao.insert(category));
+        executor.execute(() -> {
+            categoryDAO.insert(category);
+            refreshAllData();
+        });
     }
 
     // Customers & Credit
+
     public LiveData<List<CustomerEntity>> getAllCustomers() {
-        return customerDao.getAllCustomers();
+        return allCustomers;
     }
 
     public LiveData<List<CustomerEntity>> getIndebtedCustomers() {
-        return customerDao.getIndebtedCustomers();
+        return indebtedCustomers;
     }
 
     public LiveData<Integer> getCustomerCount() {
-        return customerDao.getCustomerCount();
+        return customerCount;
     }
 
     public LiveData<Double> getTotalDebtSum() {
-        return customerDao.getTotalDebtSum();
+        return totalDebtSum;
     }
 
     public void insertCustomer(CustomerEntity customer) {
-        AppDatabase.databaseWriteExecutor.execute(() -> customerDao.insert(customer));
+        executor.execute(() -> {
+            customerDAO.insert(customer);
+            refreshAllData();
+        });
     }
 
     public void recordPayment(long customerId, double amount, String method, String note) {
-        AppDatabase.databaseWriteExecutor.execute(() -> {
-            long now = System.currentTimeMillis();
-            PaymentEntity payment = new PaymentEntity(customerId, now, amount, method, note);
-            paymentDao.insert(payment);
-            customerDao.reduceDebt(customerId, amount);
+        executor.execute(() -> {
+            boolean success = paymentDAO.recordPaymentTransaction(customerId, amount, method, note);
+            if (success) {
+                refreshAllData();
+            }
         });
     }
 
-    // Sales Recording (Atomic Stock Deduction & Debt Update)
+    // Sales Recording
+
     public LiveData<List<SaleEntity>> getRecentSales(int limit) {
-        return saleDao.getRecentSales(limit);
+        return recentSales;
     }
 
     public LiveData<Double> getTodaySalesTotal(long startOfDay, long endOfDay) {
-        return saleDao.getSalesTotalBetween(startOfDay, endOfDay);
+        MutableLiveData<Double> todaySales = new MutableLiveData<>(0.0);
+        executor.execute(() -> {
+            todaySales.postValue(saleDAO.getSalesTotalBetween(startOfDay, endOfDay));
+        });
+        return todaySales;
     }
 
     public void recordSale(SaleEntity sale, List<SaleItemEntity> items, Runnable onSuccess, Runnable onError) {
-        AppDatabase.databaseWriteExecutor.execute(() -> {
-            // Verify stock availability for all items
-            for (SaleItemEntity item : items) {
-                ProductEntity product = productDao.getProductById(item.getProductId());
-                if (product == null || product.getQuantity() < item.getQuantity()) {
-                    if (onError != null) onError.run();
-                    return;
-                }
+        executor.execute(() -> {
+            List<SaleItem> saleItems = new ArrayList<>(items);
+            boolean success = saleDAO.recordSaleTransaction(sale, saleItems);
+            if (success) {
+                refreshAllData();
+                if (onSuccess != null) onSuccess.run();
+            } else {
+                if (onError != null) onError.run();
             }
-
-            // Execute sale insertion & stock deduction
-            long saleId = saleDao.insertSale(sale);
-            for (SaleItemEntity item : items) {
-                item.setSaleId(saleId);
-                productDao.deductStock(item.getProductId(), item.getQuantity());
-            }
-            saleDao.insertSaleItems(items);
-
-            // Update customer debt if credit sale
-            if ("CREDIT".equalsIgnoreCase(sale.getPaymentType()) && sale.getCustomerId() != null) {
-                double debtAdded = sale.getTotalAmount() - sale.getAmountPaid();
-                if (debtAdded > 0) {
-                    customerDao.addDebt(sale.getCustomerId(), debtAdded);
-                }
-            }
-
-            if (onSuccess != null) onSuccess.run();
         });
+    }
+
+    // Helpers to map base models to entity classes
+
+    private List<ProductEntity> toProductEntityList(List<Product> products) {
+        List<ProductEntity> list = new ArrayList<>();
+        if (products != null) {
+            for (Product p : products) {
+                list.add(new ProductEntity(
+                        p.getId(),
+                        p.getCategoryId() != null ? (long) p.getCategoryId() : null,
+                        p.getName(),
+                        p.getBarcode(),
+                        p.getPurchasePrice(),
+                        p.getSellingPrice(),
+                        p.getQuantity(),
+                        p.getLowStockLimit(),
+                        p.getCreatedAt()
+                ));
+            }
+        }
+        return list;
+    }
+
+    private List<CategoryEntity> toCategoryEntityList(List<Category> categories) {
+        List<CategoryEntity> list = new ArrayList<>();
+        if (categories != null) {
+            for (Category c : categories) {
+                list.add(new CategoryEntity(c.getId(), c.getName(), c.getDescription()));
+            }
+        }
+        return list;
+    }
+
+    private List<CustomerEntity> toCustomerEntityList(List<Customer> customers) {
+        List<CustomerEntity> list = new ArrayList<>();
+        if (customers != null) {
+            for (Customer c : customers) {
+                list.add(new CustomerEntity(c.getId(), c.getName(), c.getPhone(), c.getAddress(), c.getTotalDebt()));
+            }
+        }
+        return list;
+    }
+
+    private List<SaleEntity> toSaleEntityList(List<Sale> sales) {
+        List<SaleEntity> list = new ArrayList<>();
+        if (sales != null) {
+            for (Sale s : sales) {
+                list.add(new SaleEntity(
+                        s.getId(),
+                        s.getCustomerId() != null ? (long) s.getCustomerId() : null,
+                        s.getTotalAmount(),
+                        s.getPaidAmount(),
+                        s.getSaleDate(),
+                        s.getPaymentStatus()
+                ));
+            }
+        }
+        return list;
     }
 }

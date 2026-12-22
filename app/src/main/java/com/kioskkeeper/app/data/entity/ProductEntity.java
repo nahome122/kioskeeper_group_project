@@ -1,101 +1,20 @@
 package com.kioskkeeper.app.data.entity;
 
-import androidx.annotation.NonNull;
-import androidx.room.Entity;
-import androidx.room.ForeignKey;
-import androidx.room.Index;
-import androidx.room.PrimaryKey;
+import com.kioskkeeper.app.models.Product;
 
-@Entity(
-    tableName = "products",
-    foreignKeys = @ForeignKey(
-        entity = CategoryEntity.class,
-        parentColumns = "id",
-        childColumns = "categoryId",
-        onDelete = ForeignKey.SET_NULL
-    ),
-    indices = {@Index("categoryId")}
-)
-public class ProductEntity {
+public class ProductEntity extends Product {
 
-    @PrimaryKey(autoGenerate = true)
-    private long id;
-
-    private Long categoryId;
-
-    @NonNull
-    private String name;
-
-    private double unitPrice;
-    private double purchasePrice;
-    private int quantity;
-    private int lowStockThreshold;
     private String imageUri;
 
-    public ProductEntity(@NonNull String name, double unitPrice, double purchasePrice, int quantity, int lowStockThreshold, Long categoryId) {
-        this.name = name;
-        this.unitPrice = unitPrice;
-        this.purchasePrice = purchasePrice;
-        this.quantity = quantity;
-        this.lowStockThreshold = lowStockThreshold;
-        this.categoryId = categoryId;
+    public ProductEntity() {
     }
 
-    public long getId() {
-        return id;
+    public ProductEntity(String name, double unitPrice, double purchasePrice, int quantity, int lowStockThreshold, Long categoryId) {
+        super(name, unitPrice, purchasePrice, quantity, lowStockThreshold, categoryId != null ? categoryId.intValue() : null);
     }
 
-    public void setId(long id) {
-        this.id = id;
-    }
-
-    public Long getCategoryId() {
-        return categoryId;
-    }
-
-    public void setCategoryId(Long categoryId) {
-        this.categoryId = categoryId;
-    }
-
-    @NonNull
-    public String getName() {
-        return name;
-    }
-
-    public void setName(@NonNull String name) {
-        this.name = name;
-    }
-
-    public double getUnitPrice() {
-        return unitPrice;
-    }
-
-    public void setUnitPrice(double unitPrice) {
-        this.unitPrice = unitPrice;
-    }
-
-    public double getPurchasePrice() {
-        return purchasePrice;
-    }
-
-    public void setPurchasePrice(double purchasePrice) {
-        this.purchasePrice = purchasePrice;
-    }
-
-    public int getQuantity() {
-        return quantity;
-    }
-
-    public void setQuantity(int quantity) {
-        this.quantity = quantity;
-    }
-
-    public int getLowStockThreshold() {
-        return lowStockThreshold;
-    }
-
-    public void setLowStockThreshold(int lowStockThreshold) {
-        this.lowStockThreshold = lowStockThreshold;
+    public ProductEntity(long id, Long categoryId, String name, String barcode, double purchasePrice, double sellingPrice, int quantity, int lowStockLimit, String createdAt) {
+        super((int) id, categoryId != null ? categoryId.intValue() : null, name, barcode, purchasePrice, sellingPrice, quantity, lowStockLimit, createdAt);
     }
 
     public String getImageUri() {
