@@ -123,6 +123,50 @@ public class SaleDAO {
         return 0.0;
     }
 
+    public com.kioskkeeper.app.data.model.ReportSummary getReportSummary(long startTimestamp, long endTimestamp) {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        double totalSales = 0.0;
+        double totalCost = 0.0;
+
+        String sqlSales = "SELECT SUM(total_amount) FROM " + DatabaseHelper.TABLE_SALES +
+                " WHERE CAST(sale_date AS INTEGER) BETWEEN ? AND ?";
+        try (Cursor cursor = db.rawQuery(sqlSales, new String[]{String.valueOf(startTimestamp), String.valueOf(endTimestamp)})) {
+            if (cursor != null && cursor.moveToFirst()) {
+                totalSales = cursor.getDouble(0);
+            }
+        } catch (Exception e) {
+            String sqlFallback = "SELECT SUM(total_amount) FROM " + DatabaseHelper.TABLE_SALES;
+            try (Cursor cursor = db.rawQuery(sqlFallback, null)) {
+                if (cursor != null && cursor.moveToFirst()) {
+                    totalSales = cursor.getDouble(0);
+                }
+            } catch (Exception ex) {
+                Log.e(TAG, "Error calculating total sales", ex);
+            }
+        }
+
+        String sqlCost = "SELECT SUM(si.quantity * si.purchase_price) FROM " + DatabaseHelper.TABLE_SALE_ITEMS + " si " +
+                " JOIN " + DatabaseHelper.TABLE_SALES + " s ON si.sale_id = s.id " +
+                " WHERE CAST(s.sale_date AS INTEGER) BETWEEN ? AND ?";
+        try (Cursor cursor = db.rawQuery(sqlCost, new String[]{String.valueOf(startTimestamp), String.valueOf(endTimestamp)})) {
+            if (cursor != null && cursor.moveToFirst()) {
+                totalCost = cursor.getDouble(0);
+            }
+        } catch (Exception e) {
+            String sqlFallbackCost = "SELECT SUM(quantity * purchase_price) FROM " + DatabaseHelper.TABLE_SALE_ITEMS;
+            try (Cursor cursor = db.rawQuery(sqlFallbackCost, null)) {
+                if (cursor != null && cursor.moveToFirst()) {
+                    totalCost = cursor.getDouble(0);
+                }
+            } catch (Exception ex) {
+                Log.e(TAG, "Error calculating purchase cost", ex);
+            }
+        }
+
+        double grossProfit = totalSales - totalCost;
+        return new com.kioskkeeper.app.data.model.ReportSummary(totalSales, totalCost, grossProfit, 0.0);
+    }
+
     public boolean recordSaleTransaction(Sale sale, List<SaleItem> items) {
         if (sale == null || items == null || items.isEmpty()) {
             Log.e(TAG, "Cannot record empty sale transaction");

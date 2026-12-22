@@ -6,6 +6,7 @@ import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 
+import com.kioskkeeper.app.data.entity.ProductEntity;
 import com.kioskkeeper.app.data.entity.SaleEntity;
 import com.kioskkeeper.app.repository.KioskRepository;
 
@@ -19,6 +20,8 @@ public class DashboardViewModel extends AndroidViewModel {
     private final LiveData<Integer> totalCustomers;
     private final LiveData<Double> totalDebt;
     private final LiveData<Double> todaySales;
+    private final LiveData<List<SaleEntity>> recentSales;
+    private final LiveData<List<ProductEntity>> lowStockProducts;
 
     public DashboardViewModel(@NonNull Application application) {
         super(application);
@@ -36,6 +39,8 @@ public class DashboardViewModel extends AndroidViewModel {
         long endOfDay = System.currentTimeMillis();
 
         todaySales = repository.getTodaySalesTotal(startOfDay, endOfDay);
+        recentSales = repository.getRecentSales(5);
+        lowStockProducts = repository.getLowStockProducts();
     }
 
     public LiveData<Integer> getTotalStock() {
@@ -52,5 +57,13 @@ public class DashboardViewModel extends AndroidViewModel {
 
     public LiveData<Double> getTodaySales() {
         return todaySales;
+    }
+
+    public LiveData<List<SaleEntity>> getRecentSales() {
+        return recentSales;
+    }
+
+    public LiveData<List<ProductEntity>> getLowStockProducts() {
+        return lowStockProducts;
     }
 }

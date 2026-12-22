@@ -6,63 +6,80 @@
     android:layout_height="match_parent"
     android:background="@color/primary">
 
-    <!-- Store Icon Logo -->
+    <!-- BOTTOM WAVE ACCENT DECORATION -->
     <ImageView
-        android:id="@+id/ivLogo"
-        android:layout_width="120dp"
-        android:layout_height="120dp"
-        android:layout_marginTop="120dp"
-        android:contentDescription="@string/app_name"
-        android:src="@drawable/ic_kiosk_logo"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <!-- App Title -->
-    <TextView
-        android:id="@+id/tvAppName"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/spacing_normal"
-        android:text="@string/app_name"
-        android:textColor="@color/white"
-        android:textSize="36sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/ivLogo" />
-
-    <!-- App Subtitle -->
-    <TextView
-        android:id="@+id/tvTagline"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/spacing_small"
-        android:text="@string/app_tagline"
-        android:textColor="#E3F2FD"
-        android:textSize="@dimen/text_size_subhead"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvAppName" />
-
-    <!-- Bottom Container & Get Started Button -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnGetStarted"
-        style="@style/Widget.MaterialComponents.Button"
+        android:id="@+id/ivWaveBackground"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/button_height"
-        android:layout_marginStart="@dimen/spacing_xlarge"
-        android:layout_marginEnd="@dimen/spacing_xlarge"
-        android:layout_marginBottom="48dp"
-        android:backgroundTint="@color/white"
-        android:text="@string/get_started"
-        android:textColor="@color/primary"
-        android:textSize="@dimen/text_size_subhead"
-        android:textStyle="bold"
-        app:cornerRadius="@dimen/corner_radius_medium"
+        android:layout_height="220dp"
+        android:contentDescription="Wave Background"
+        android:scaleType="fitXY"
+        android:src="@drawable/bg_welcome_wave"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- CENTER BRANDING STACK -->
+    <LinearLayout
+        android:id="@+id/brandStack"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toTopOf="@id/btnGetStarted"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.45">
+
+        <!-- Store + Shopping Cart Logo -->
+        <ImageView
+            android:id="@+id/ivLogo"
+            android:layout_width="160dp"
+            android:layout_height="160dp"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/ic_welcome_logo" />
+
+        <!-- App Name -->
+        <TextView
+            android:id="@+id/tvAppName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="KioskKeeper"
+            android:textColor="@color/white"
+            android:textSize="34sp"
+            android:textStyle="bold" />
+
+        <!-- Tagline -->
+        <TextView
+            android:id="@+id/tvTagline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Manage Your Shop Easily"
+            android:textColor="#E3F2FD"
+            android:textSize="16sp" />
+
+    </LinearLayout>
+
+    <!-- GET STARTED ACTION BUTTON -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnGetStarted"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="40dp"
+        android:backgroundTint="@color/white"
+        android:elevation="4dp"
+        android:text="Get Started"
+        android:textAllCaps="false"
+        android:textColor="@color/primary"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:cornerRadius="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

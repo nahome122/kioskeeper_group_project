@@ -229,6 +229,14 @@ public class KioskRepository {
         });
     }
 
+    public LiveData<List<ProductEntity>> getLowStockProducts() {
+        MutableLiveData<List<ProductEntity>> lowStock = new MutableLiveData<>();
+        executor.execute(() -> {
+            lowStock.postValue(toProductEntityList(productDAO.getLowStockProducts()));
+        });
+        return lowStock;
+    }
+
     // Helpers to map base models to entity classes
 
     private List<ProductEntity> toProductEntityList(List<Product> products) {

@@ -1,0 +1,32 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="160dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+
+    <!-- Store Awning Roof -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M15,45 Q18,30 25,30 L95,30 Q102,30 105,45 L108,55 Q108,60 102,60 Q96,60 96,55 Q96,60 90,60 Q84,60 84,55 Q84,60 78,60 Q72,60 72,55 Q72,60 66,60 Q60,60 60,55 Q60,60 54,60 Q48,60 48,55 Q48,60 42,60 Q36,60 36,55 Q36,60 30,60 Q24,60 24,55 Q24,60 18,60 Q12,60 12,55 Z" />
+
+    <!-- Store Main Building -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M20,62 L20,100 Q20,105 25,105 L60,105 L60,78 Q60,72 66,72 L78,72 Q84,72 84,78 L84,105 L95,105 Q100,105 100,100 L100,62 Z M35,70 L52,70 L52,88 L35,88 Z" />
+
+    <!-- Outer Ring for Shopping Cart Badge -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M80,80 m-22,0 a22,22 0 1,0 44,0 a22,22 0 1,0 -44,0" />
+
+    <!-- Inner Blue Background for Shopping Cart Badge -->
+    <path
+        android:fillColor="#0860DC"
+        android:pathData="M80,80 m-18,0 a18,18 0 1,0 36,0 a18,18 0 1,0 -36,0" />
+
+    <!-- Shopping Cart Icon inside Badge -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M73,73 h3 l2,8 h11 l2,-6 h-13 M77,88 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0 M85,88 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" />
+
+</vector>

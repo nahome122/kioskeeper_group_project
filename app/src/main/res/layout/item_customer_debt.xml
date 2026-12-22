@@ -1,52 +1,117 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginStart="@dimen/spacing_normal"
-    android:layout_marginEnd="@dimen/spacing_normal"
-    android:layout_marginBottom="@dimen/spacing_small"
-    app:cardCornerRadius="@dimen/corner_radius_medium"
-    app:cardElevation="1dp"
-    app:strokeColor="@color/divider_border"
-    app:strokeWidth="1dp">
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="8dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="8dp"
+    android:paddingBottom="8dp">
 
-    <RelativeLayout
-        android:layout_width="match_parent"
+    <!-- Row Index Placeholder -->
+    <TextView
+        android:id="@+id/tvIndex"
+        android:layout_width="28dp"
         android:layout_height="wrap_content"
-        android:padding="@dimen/spacing_medium">
+        android:gravity="center"
+        android:text="•"
+        android:textColor="@color/text_main"
+        android:textSize="14sp"
+        android:textStyle="bold" />
 
-        <TextView
-            android:id="@+id/tvCustomerName"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentStart="true"
-            android:layout_centerVertical="true"
-            android:text="Alemu Tadesse"
-            android:textColor="@color/text_main"
-            android:textSize="@dimen/text_size_subhead"
-            android:textStyle="bold" />
+    <!-- Customer Name -->
+    <TextView
+        android:id="@+id/tvCustomerName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="3"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:text="Abebe Kebede"
+        android:textColor="@color/text_main"
+        android:textSize="14sp"
+        android:textStyle="bold" />
 
-        <com.google.android.material.button.MaterialButton
+    <!-- Total Purchase Placeholder -->
+    <TextView
+        android:id="@+id/tvTotalPurchase"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="2"
+        android:gravity="center"
+        android:text="1,200 Birr"
+        android:textColor="@color/text_main"
+        android:textSize="14sp" />
+
+    <!-- Paid Amount Placeholder -->
+    <TextView
+        android:id="@+id/tvPaidAmount"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="2"
+        android:gravity="center"
+        android:text="800 Birr"
+        android:textColor="@color/text_main"
+        android:textSize="14sp" />
+
+    <!-- Remaining Debt (Highlighted in Green) -->
+    <TextView
+        android:id="@+id/tvDebtAmount"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="2"
+        android:gravity="center"
+        android:text="400 Birr"
+        android:textColor="@color/success"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <!-- Action Buttons Frame (100dp) -->
+    <LinearLayout
+        android:layout_width="100dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <!-- View Action Button -->
+        <ImageButton
+            android:id="@+id/btnViewCustomer"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_action_view"
+            android:contentDescription="View Customer"
+            android:padding="5dp"
+            android:src="@drawable/ic_eye"
+            app:tint="@color/white" />
+
+        <!-- Edit Action Button -->
+        <ImageButton
+            android:id="@+id/btnEditCustomer"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_action_edit"
+            android:contentDescription="Edit Customer"
+            android:padding="5dp"
+            android:src="@drawable/ic_pencil"
+            app:tint="@color/white" />
+
+        <!-- Pay / Delete Action Button -->
+        <ImageButton
             android:id="@+id/btnPayDebt"
-            style="@style/Widget.KioskKeeper.Button.SmallAction"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentEnd="true"
-            android:layout_centerVertical="true"
-            android:text="@string/action_pay" />
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:background="@drawable/bg_cart_delete"
+            android:contentDescription="Pay Debt"
+            android:padding="5dp"
+            android:src="@drawable/ic_trash"
+            app:tint="@color/white" />
 
-        <TextView
-            android:id="@+id/tvDebtAmount"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerVertical="true"
-            android:layout_marginEnd="@dimen/spacing_medium"
-            android:layout_toStartOf="@id/btnPayDebt"
-            android:text="800 Birr"
-            android:textColor="@color/error"
-            android:textSize="@dimen/text_size_subhead"
-            android:textStyle="bold" />
+    </LinearLayout>
 
-    </RelativeLayout>
-</com.google.android.material.card.MaterialCardView>
+</LinearLayout>

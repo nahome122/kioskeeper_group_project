@@ -37,7 +37,7 @@ public class RecentSalesAdapter extends RecyclerView.Adapter<RecentSalesAdapter.
     @Override
     public void onBindViewHolder(@NonNull SaleViewHolder holder, int position) {
         SaleEntity sale = salesList.get(position);
-        holder.bind(sale);
+        holder.bind(sale, position + 1);
     }
 
     @Override
@@ -54,7 +54,10 @@ public class RecentSalesAdapter extends RecyclerView.Adapter<RecentSalesAdapter.
             this.binding = binding;
         }
 
-        public void bind(SaleEntity sale) {
+        public void bind(SaleEntity sale, int index) {
+            if (binding.tvIndex != null) {
+                binding.tvIndex.setText(String.valueOf(index));
+            }
             binding.tvSaleProductName.setText("Sale #" + sale.getId());
             binding.tvSaleTime.setText(DateTimeUtils.formatDateTime(sale.getTimestamp()));
             binding.tvSalePrice.setText(CurrencyFormatter.format(sale.getTotalAmount()));

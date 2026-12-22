@@ -1,0 +1,56 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp"
+    android:height="180dp"
+    android:viewportWidth="400"
+    android:viewportHeight="180">
+
+    <!-- Light Grid Lines -->
+    <path
+        android:strokeColor="#E2E8F0"
+        android:strokeWidth="1"
+        android:pathData="M 40,20 L 380,20 M 40,55 L 380,55 M 40,90 L 380,90 M 40,125 L 380,125 M 40,160 L 380,160" />
+
+    <!-- Sales Gradient Fill (Light Blue Area) -->
+    <path
+        android:fillColor="#1A0860DC"
+        android:pathData="M 40,130 L 95,95 L 150,110 L 205,80 L 260,50 L 315,75 L 370,95 L 370,160 L 40,160 Z" />
+
+    <!-- Profit Gradient Fill (Light Green Area) -->
+    <path
+        android:fillColor="#1A2EAD65"
+        android:pathData="M 40,150 L 95,130 L 150,140 L 205,120 L 260,100 L 315,115 L 370,130 L 370,160 L 40,160 Z" />
+
+    <!-- Sales Line Series (Blue) -->
+    <path
+        android:strokeColor="#0860DC"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M 40,130 L 95,95 L 150,110 L 205,80 L 260,50 L 315,75 L 370,95" />
+
+    <!-- Profit Line Series (Green) -->
+    <path
+        android:strokeColor="#2EAD65"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M 40,150 L 95,130 L 150,140 L 205,120 L 260,100 L 315,115 L 370,130" />
+
+    <!-- Sales Line Data Dots -->
+    <path android:fillColor="#0860DC" android:pathData="M 40,130 m -4,0 a 4,4 0 1,0 8,0 a 4,4 0 1,0 -8,0" />
+    <path android:fillColor="#0860DC" android:pathData="M 95,95 m -4,0 a 4,4 0 1,0 8,0 a 4,4 0 1,0 -8,0" />
+    <path android:fillColor="#0860DC" android:pathData="M 150,110 m -4,0 a 4,4 0 1,0 8,0 a 4,4 0 1,0 -8,0" />
+    <path android:fillColor="#0860DC" android:pathData="M 205,80 m -4,0 a 4,4 0 1,0 8,0 a 4,4 0 1,0 -8,0" />
+    <path android:fillColor="#0860DC" android:pathData="M 260,50 m -4,0 a 4,4 0 1,0 8,0 a 4,4 0 1,0 -8,0" />
+    <path android:fillColor="#0860DC" android:pathData="M 315,75 m -4,0 a 4,4 0 1,0 8,0 a 4,4 0 1,0 -8,0" />
+    <path android:fillColor="#0860DC" android:pathData="M 370,95 m -4,0 a 4,4 0 1,0 8,0 a 4,4 0 1,0 -8,0" />
+
+    <!-- Profit Line Data Dots -->
+    <path android:fillColor="#2EAD65" android:pathData="M 40,150 m -4,0 a 4,4 0 1,0 8,0 a 4,4 0 1,0 -8,0" />
+    <path android:fillColor="#2EAD65" android:pathData="M 95,130 m -4,0 a 4,4 0 1,0 8,0 a 4,4 0 1,0 -8,0" />
+    <path android:fillColor="#2EAD65" android:pathData="M 150,140 m -4,0 a 4,4 0 1,0 8,0 a 4,4 0 1,0 -8,0" />
+    <path android:fillColor="#2EAD65" android:pathData="M 205,120 m -4,0 a 4,4 0 1,0 8,0 a 4,4 0 1,0 -8,0" />
+    <path android:fillColor="#2EAD65" android:pathData="M 260,100 m -4,0 a 4,4 0 1,0 8,0 a 4,4 0 1,0 -8,0" />
+    <path android:fillColor="#2EAD65" android:pathData="M 315,115 m -4,0 a 4,4 0 1,0 8,0 a 4,4 0 1,0 -8,0" />
+    <path android:fillColor="#2EAD65" android:pathData="M 370,130 m -4,0 a 4,4 0 1,0 8,0 a 4,4 0 1,0 -8,0" />
+</vector>

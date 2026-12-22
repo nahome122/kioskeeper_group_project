@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Core Brand Palette -->
-    <color name="primary">#1565C0</color>
-    <color name="primary_blue">#1565C0</color>
-    <color name="primary_dark">#0D47A1</color>
-    <color name="primary_blue_dark">#0D47A1</color>
-    <color name="primary_light">#E3F2FD</color>
-    <color name="primary_blue_light">#E3F2FD</color>
-    <color name="secondary">#1976D2</color>
-    <color name="secondary_blue">#1976D2</color>
+    <color name="primary">#0860DC</color>
+    <color name="primary_blue">#0860DC</color>
+    <color name="primary_dark">#064BB0</color>
+    <color name="primary_blue_dark">#064BB0</color>
+    <color name="primary_light">#EBF3FE</color>
+    <color name="primary_blue_light">#EBF3FE</color>
+    <color name="secondary">#0860DC</color>
+    <color name="secondary_blue">#0860DC</color>
 
     <!-- Semantic Status Colors -->
     <color name="success">#2EAD65</color>
@@ -29,10 +29,14 @@
     <color name="card_surface">#FFFFFF</color>
 
     <!-- Metric Card Tint Backgrounds -->
-    <color name="card_stock_bg">#E8F0FE</color>
+    <color name="card_stock_bg">#EBF3FE</color>
     <color name="card_sales_bg">#E8F8F0</color>
     <color name="card_customers_bg">#FEF7E0</color>
     <color name="card_debt_bg">#FCE8E6</color>
+
+    <!-- Table Backgrounds -->
+    <color name="table_header_bg">#EBF3FE</color>
+    <color name="table_divider">#E2E8F0</color>
 
     <!-- Typography & Neutral Colors -->
     <color name="text_main">#202124</color>
@@ -41,7 +45,7 @@
     <color name="text_muted">#9E9E9E</color>
     <color name="divider_border">#E0E0E0</color>
     <color name="input_bg">#EEF2F6</color>
-    <color name="badge_stock_bg">#E3F2FD</color>
+    <color name="badge_stock_bg">#EBF3FE</color>
 
     <!-- Legacy / System Alias -->
     <color name="black">#202124</color>

@@ -10,7 +10,6 @@ import android.util.Log;
 import com.kioskkeeper.app.data.entity.CategoryEntity;
 import com.kioskkeeper.app.data.entity.CreditEntity;
 import com.kioskkeeper.app.data.entity.CustomerEntity;
-import com.kioskkeeper.app.data.entity.PaymentEntity;
 import com.kioskkeeper.app.data.entity.ProductEntity;
 import com.kioskkeeper.app.data.entity.SaleEntity;
 import com.kioskkeeper.app.data.entity.SaleItemEntity;
@@ -139,6 +138,61 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.execSQL(createCredits);
         db.execSQL(createPayments);
         db.execSQL(createSettings);
+
+        seedDefaultData(db);
+    }
+
+    private void seedDefaultData(SQLiteDatabase db) {
+        try {
+            ContentValues cat1 = new ContentValues();
+            cat1.put("name", "Beverages");
+            cat1.put("description", "Drinks & Sodas");
+            long bevId = db.insert(TABLE_CATEGORIES, null, cat1);
+
+            ContentValues cat2 = new ContentValues();
+            cat2.put("name", "Snacks");
+            cat2.put("description", "Biscuits & Chips");
+            long snackId = db.insert(TABLE_CATEGORIES, null, cat2);
+
+            ContentValues cat3 = new ContentValues();
+            cat3.put("name", "Personal Care");
+            cat3.put("description", "Soap & Toiletries");
+            long careId = db.insert(TABLE_CATEGORIES, null, cat3);
+
+            ContentValues cat4 = new ContentValues();
+            cat4.put("name", "Dairy");
+            cat4.put("description", "Milk & Cheese");
+            long dairyId = db.insert(TABLE_CATEGORIES, null, cat4);
+
+            ContentValues cat5 = new ContentValues();
+            cat5.put("name", "Bakery");
+            cat5.put("description", "Bread & Pastries");
+            long bakeryId = db.insert(TABLE_CATEGORIES, null, cat5);
+
+            long now = System.currentTimeMillis();
+
+            insertSampleProduct(db, bevId, "Water Bottle", "1001", 900.0, 1200.0, 50, 5, now);
+            insertSampleProduct(db, snackId, "Biscuits", "1002", 600.0, 800.0, 40, 5, now);
+            insertSampleProduct(db, careId, "Soap", "1003", 450.0, 600.0, 30, 5, now);
+            insertSampleProduct(db, dairyId, "Milk", "1004", 300.0, 450.0, 25, 5, now);
+            insertSampleProduct(db, bakeryId, "Bread", "1005", 250.0, 400.0, 35, 5, now);
+            insertSampleProduct(db, bevId, "Tea", "1006", 200.0, 350.0, 60, 5, now);
+        } catch (Exception e) {
+            Log.e(TAG, "Error seeding default data", e);
+        }
+    }
+
+    private void insertSampleProduct(SQLiteDatabase db, long catId, String name, String barcode, double purchasePrice, double sellingPrice, int qty, int lowLimit, long now) {
+        ContentValues cv = new ContentValues();
+        cv.put("category_id", catId);
+        cv.put("name", name);
+        cv.put("barcode", barcode);
+        cv.put("purchase_price", purchasePrice);
+        cv.put("selling_price", sellingPrice);
+        cv.put("quantity", qty);
+        cv.put("low_stock_limit", lowLimit);
+        cv.put("created_at", String.valueOf(now));
+        db.insert(TABLE_PRODUCTS, null, cv);
     }
 
     @Override

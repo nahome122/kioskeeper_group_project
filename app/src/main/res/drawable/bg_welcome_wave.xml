@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="180dp"
+    android:viewportWidth="360"
+    android:viewportHeight="180">
+    <!-- Wavy Bottom Overlay Layer -->
+    <path
+        android:fillColor="#1570EE"
+        android:pathData="M0,60 C120,20 240,100 360,40 L360,180 L0,180 Z" />
+    <path
+        android:fillColor="#1A7BFF"
+        android:pathData="M0,90 C100,50 260,120 360,70 L360,180 L0,180 Z" />
+</vector>
