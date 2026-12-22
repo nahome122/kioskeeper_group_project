@@ -1,0 +1,46 @@
+<resources>
+    <string name="app_name">KioskKeeper</string>
+    <string name="app_tagline">Manage Your Shop Easily</string>
+    <string name="get_started">Get Started</string>
+
+    <!-- Navigation & Titles -->
+    <string name="title_dashboard">Dashboard</string>
+    <string name="title_inventory">Inventory</string>
+    <string name="title_sales">Sales</string>
+    <string name="title_credit_management">Credit Management</string>
+    <string name="title_reports">Reports</string>
+    <string name="title_settings">Settings</string>
+    <string name="title_categories">Categories</string>
+    <string name="title_customers">Customers</string>
+    <string name="title_payments">Payments</string>
+
+    <!-- Metrics -->
+    <string name="total_stock">Total Stock</string>
+    <string name="today_sales">Today Sales</string>
+    <string name="customers">Customers</string>
+    <string name="total_debt">Total Debt</string>
+
+    <!-- Quick Actions -->
+    <string name="quick_actions">Quick Actions</string>
+    <string name="action_add_product">Add Product</string>
+    <string name="action_record_sale">Record Sale</string>
+    <string name="action_manage_customers">Manage Customers</string>
+    <string name="action_export_report">Export Report</string>
+    <string name="action_pay">Pay</string>
+
+    <!-- Formatting & Currency -->
+    <string name="currency_suffix">Birr</string>
+    <string name="format_currency">%s Birr</string>
+
+    <!-- Common UI Text -->
+    <string name="search_products">Search products...</string>
+    <string name="view_all">View All</string>
+    <string name="recent_sales">Recent Sales</string>
+    <string name="todays_summary">Today\'s Summary</string>
+    <string name="sales_label">Sales:</string>
+    <string name="purchase_label">Purchase:</string>
+    <string name="profit_label">Profit:</string>
+    <string name="daily">Daily</string>
+    <string name="weekly">Weekly</string>
+    <string name="monthly">Monthly</string>
+</resources>

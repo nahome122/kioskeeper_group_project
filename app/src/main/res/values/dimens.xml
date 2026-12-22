@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Spacing & Paddings -->
+    <dimen name="spacing_xxs">2dp</dimen>
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_small">8dp</dimen>
+    <dimen name="spacing_medium">12dp</dimen>
+    <dimen name="spacing_normal">16dp</dimen>
+    <dimen name="spacing_large">20dp</dimen>
+    <dimen name="spacing_xlarge">24dp</dimen>
+    <dimen name="spacing_xxlarge">32dp</dimen>
+
+    <!-- Corner Radii -->
+    <dimen name="corner_radius_small">6dp</dimen>
+    <dimen name="corner_radius_medium">12dp</dimen>
+    <dimen name="corner_radius_large">16dp</dimen>
+    <dimen name="corner_radius_badge">12dp</dimen>
+    <dimen name="corner_radius_button">10dp</dimen>
+
+    <!-- Component Heights & Sizes -->
+    <dimen name="button_height">52dp</dimen>
+    <dimen name="button_height_small">36dp</dimen>
+    <dimen name="input_height">48dp</dimen>
+    <dimen name="search_bar_height">46dp</dimen>
+    <dimen name="icon_size_small">18dp</dimen>
+    <dimen name="icon_size_medium">24dp</dimen>
+    <dimen name="icon_size_large">32dp</dimen>
+    <dimen name="icon_size_hero">48dp</dimen>
+    <dimen name="product_image_size">48dp</dimen>
+    <dimen name="card_elevation">2dp</dimen>
+    <dimen name="toolbar_height">56dp</dimen>
+
+    <!-- Typography Text Sizes -->
+    <dimen name="text_size_caption">12sp</dimen>
+    <dimen name="text_size_body">14sp</dimen>
+    <dimen name="text_size_subhead">16sp</dimen>
+    <dimen name="text_size_title">18sp</dimen>
+    <dimen name="text_size_headline">22sp</dimen>
+    <dimen name="text_size_metric">26sp</dimen>
+    <dimen name="text_size_hero">30sp</dimen>
+</resources>
