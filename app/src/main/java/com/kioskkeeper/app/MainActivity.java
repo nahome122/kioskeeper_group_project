@@ -17,10 +17,12 @@ import com.kioskkeeper.app.ui.settings.SettingsFragment;
 
 public class MainActivity extends AppCompatActivity {
 
+    private ActivityMainBinding binding;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        ActivityMainBinding binding = ActivityMainBinding.inflate(getLayoutInflater());
+        binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (v, insets) -> {
@@ -35,25 +37,20 @@ public class MainActivity extends AppCompatActivity {
 
         binding.bottomNavigation.setOnItemSelectedListener(item -> {
             int id = item.getItemId();
-            Fragment targetFragment = null;
+            Fragment currentFragment = getSupportFragmentManager().findFragmentById(R.id.fragmentContainer);
 
-            if (id == R.id.nav_dashboard) {
-                targetFragment = new DashboardFragment();
-            } else if (id == R.id.nav_inventory) {
-                targetFragment = new InventoryFragment();
-            } else if (id == R.id.nav_sales) {
-                targetFragment = new SalesFragment();
-            } else if (id == R.id.nav_customers) {
-                targetFragment = new CustomersFragment();
-            } else if (id == R.id.nav_settings) {
-                targetFragment = new SettingsFragment();
+            if (id == R.id.nav_dashboard && !(currentFragment instanceof DashboardFragment)) {
+                loadFragment(new DashboardFragment());
+            } else if (id == R.id.nav_inventory && !(currentFragment instanceof InventoryFragment)) {
+                loadFragment(new InventoryFragment());
+            } else if (id == R.id.nav_sales && !(currentFragment instanceof SalesFragment)) {
+                loadFragment(new SalesFragment());
+            } else if (id == R.id.nav_customers && !(currentFragment instanceof CustomersFragment)) {
+                loadFragment(new CustomersFragment());
+            } else if (id == R.id.nav_settings && !(currentFragment instanceof SettingsFragment)) {
+                loadFragment(new SettingsFragment());
             }
-
-            if (targetFragment != null) {
-                loadFragment(targetFragment);
-                return true;
-            }
-            return false;
+            return true;
         });
     }
 
@@ -62,5 +59,29 @@ public class MainActivity extends AppCompatActivity {
                 .beginTransaction()
                 .replace(R.id.fragmentContainer, fragment)
                 .commit();
+
+        updateBottomNavSelection(fragment);
+    }
+
+    private void updateBottomNavSelection(Fragment fragment) {
+        if (binding == null) return;
+        int navId;
+        if (fragment instanceof DashboardFragment) {
+            navId = R.id.nav_dashboard;
+        } else if (fragment instanceof InventoryFragment) {
+            navId = R.id.nav_inventory;
+        } else if (fragment instanceof SalesFragment) {
+            navId = R.id.nav_sales;
+        } else if (fragment instanceof CustomersFragment) {
+            navId = R.id.nav_customers;
+        } else if (fragment instanceof SettingsFragment) {
+            navId = R.id.nav_settings;
+        } else {
+            return;
+        }
+
+        if (binding.bottomNavigation.getSelectedItemId() != navId) {
+            binding.bottomNavigation.getMenu().findItem(navId).setChecked(true);
+        }
     }
 }

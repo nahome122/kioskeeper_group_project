@@ -16,13 +16,15 @@ import java.util.List;
 public class CustomerDebtAdapter extends RecyclerView.Adapter<CustomerDebtAdapter.CustomerViewHolder> {
 
     private List<CustomerEntity> customerList = new ArrayList<>();
-    private OnPayClickListener listener;
+    private final OnCreditActionListener listener;
 
-    public interface OnPayClickListener {
+    public interface OnCreditActionListener {
         void onPayClick(CustomerEntity customer);
+        void onViewClick(CustomerEntity customer);
+        void onEditClick(CustomerEntity customer);
     }
 
-    public CustomerDebtAdapter(OnPayClickListener listener) {
+    public CustomerDebtAdapter(OnCreditActionListener listener) {
         this.listener = listener;
     }
 
@@ -45,7 +47,7 @@ public class CustomerDebtAdapter extends RecyclerView.Adapter<CustomerDebtAdapte
     @Override
     public void onBindViewHolder(@NonNull CustomerViewHolder holder, int position) {
         CustomerEntity customer = customerList.get(position);
-        holder.bind(customer, listener);
+        holder.bind(position, customer, listener);
     }
 
     @Override
@@ -62,13 +64,26 @@ public class CustomerDebtAdapter extends RecyclerView.Adapter<CustomerDebtAdapte
             this.binding = binding;
         }
 
-        public void bind(CustomerEntity customer, OnPayClickListener listener) {
+        public void bind(int position, CustomerEntity customer, OnCreditActionListener listener) {
+            binding.tvIndex.setText(String.valueOf(position + 1));
             binding.tvCustomerName.setText(customer.getName());
             binding.tvDebtAmount.setText(CurrencyFormatter.format(customer.getTotalDebt()));
 
             binding.btnPayDebt.setOnClickListener(v -> {
                 if (listener != null) {
                     listener.onPayClick(customer);
+                }
+            });
+
+            binding.btnViewCustomer.setOnClickListener(v -> {
+                if (listener != null) {
+                    listener.onViewClick(customer);
+                }
+            });
+
+            binding.btnEditCustomer.setOnClickListener(v -> {
+                if (listener != null) {
+                    listener.onEditClick(customer);
                 }
             });
         }

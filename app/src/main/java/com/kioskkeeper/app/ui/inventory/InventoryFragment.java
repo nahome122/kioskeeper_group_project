@@ -57,6 +57,10 @@ public class InventoryFragment extends Fragment {
         setupClickListeners();
         setupSidebarNavigation();
         observeViewModel();
+
+        if (binding.ivHeaderMenu != null) {
+            binding.ivHeaderMenu.setOnClickListener(v -> com.kioskkeeper.app.utils.NavigationUtils.showNavigationMenu(v, this));
+        }
     }
 
     private void setupRecyclerView() {

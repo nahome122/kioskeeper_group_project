@@ -11,7 +11,14 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.kioskkeeper.app.MainActivity;
 import com.kioskkeeper.app.databinding.FragmentSettingsBinding;
+import com.kioskkeeper.app.ui.credit.CreditFragment;
+import com.kioskkeeper.app.ui.customers.CustomersFragment;
+import com.kioskkeeper.app.ui.dashboard.DashboardFragment;
+import com.kioskkeeper.app.ui.inventory.InventoryFragment;
+import com.kioskkeeper.app.ui.reports.ReportsFragment;
+import com.kioskkeeper.app.ui.sales.SalesFragment;
 import com.kioskkeeper.app.viewmodel.SettingsViewModel;
 
 public class SettingsFragment extends Fragment {
@@ -33,6 +40,27 @@ public class SettingsFragment extends Fragment {
 
         observeViewModel();
         setupListeners();
+        setupSidebarNavigation();
+
+        if (binding.ivHeaderMenu != null) {
+            binding.ivHeaderMenu.setOnClickListener(v -> com.kioskkeeper.app.utils.NavigationUtils.showNavigationMenu(v, this));
+        }
+    }
+
+    private void setupSidebarNavigation() {
+        if (binding.navItemDashboard != null) binding.navItemDashboard.setOnClickListener(v -> navigateToFragment(new DashboardFragment()));
+        if (binding.navItemSale != null) binding.navItemSale.setOnClickListener(v -> navigateToFragment(new SalesFragment()));
+        if (binding.navItemCredit != null) binding.navItemCredit.setOnClickListener(v -> navigateToFragment(new CreditFragment()));
+        if (binding.navItemReports != null) binding.navItemReports.setOnClickListener(v -> navigateToFragment(new ReportsFragment()));
+        if (binding.navItemInventory != null) binding.navItemInventory.setOnClickListener(v -> navigateToFragment(new InventoryFragment()));
+        if (binding.navItemSettings != null) binding.navItemSettings.setOnClickListener(v -> {});
+        if (binding.navItemLogout != null) binding.navItemLogout.setOnClickListener(v -> Toast.makeText(requireContext(), "Logged out", Toast.LENGTH_SHORT).show());
+    }
+
+    private void navigateToFragment(Fragment fragment) {
+        if (getActivity() instanceof MainActivity) {
+            ((MainActivity) getActivity()).loadFragment(fragment);
+        }
     }
 
     private void observeViewModel() {

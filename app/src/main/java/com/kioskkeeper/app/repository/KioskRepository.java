@@ -176,6 +176,14 @@ public class KioskRepository {
         return allCustomers;
     }
 
+    public LiveData<List<CustomerEntity>> searchCustomers(String query) {
+        MutableLiveData<List<CustomerEntity>> searchResult = new MutableLiveData<>();
+        executor.execute(() -> {
+            searchResult.postValue(toCustomerEntityList(customerDAO.search(query)));
+        });
+        return searchResult;
+    }
+
     public LiveData<List<CustomerEntity>> getIndebtedCustomers() {
         return indebtedCustomers;
     }

@@ -48,6 +48,10 @@ public class DashboardFragment extends Fragment {
         setupQuickActions();
         setupSidebarNavigation();
         observeViewModel();
+
+        if (binding.ivHeaderMenu != null) {
+            binding.ivHeaderMenu.setOnClickListener(v -> com.kioskkeeper.app.utils.NavigationUtils.showNavigationMenu(v, this));
+        }
     }
 
     private void setupRecyclerViews() {

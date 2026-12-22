@@ -62,6 +62,10 @@ public class SalesFragment extends Fragment {
         setupActionButtons();
         setupSidebarNavigation();
         observeViewModel();
+
+        if (binding.btnHeaderMenu != null) {
+            binding.btnHeaderMenu.setOnClickListener(v -> com.kioskkeeper.app.utils.NavigationUtils.showNavigationMenu(v, this));
+        }
     }
 
     private void setupRecyclerViews() {

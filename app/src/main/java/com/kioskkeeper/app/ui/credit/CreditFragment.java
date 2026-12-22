@@ -55,10 +55,29 @@ public class CreditFragment extends Fragment {
         setupAddCreditForm();
         setupSidebarNavigation();
         observeViewModel();
+
+        if (binding.ivHeaderMenu != null) {
+            binding.ivHeaderMenu.setOnClickListener(v -> com.kioskkeeper.app.utils.NavigationUtils.showNavigationMenu(v, this));
+        }
     }
 
     private void setupRecyclerView() {
-        debtAdapter = new CustomerDebtAdapter(this::showPaymentDialog);
+        debtAdapter = new CustomerDebtAdapter(new CustomerDebtAdapter.OnCreditActionListener() {
+            @Override
+            public void onPayClick(CustomerEntity customer) {
+                showPaymentDialog(customer);
+            }
+
+            @Override
+            public void onViewClick(CustomerEntity customer) {
+                showCustomerCreditDetailsDialog(customer);
+            }
+
+            @Override
+            public void onEditClick(CustomerEntity customer) {
+                showEditCustomerCreditDialog(customer);
+            }
+        });
         binding.rvCustomerDebt.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.rvCustomerDebt.setAdapter(debtAdapter);
     }
@@ -122,6 +141,47 @@ public class CreditFragment extends Fragment {
         if (getActivity() instanceof MainActivity) {
             ((MainActivity) getActivity()).loadFragment(fragment);
         }
+    }
+
+    private void showCustomerCreditDetailsDialog(CustomerEntity customer) {
+        new AlertDialog.Builder(requireContext())
+                .setTitle("Credit Details - " + customer.getName())
+                .setMessage("Customer Name: " + customer.getName() +
+                        "\nPhone: " + (customer.getPhone() != null ? customer.getPhone() : "N/A") +
+                        "\nAddress: " + (customer.getAddress() != null ? customer.getAddress() : "N/A") +
+                        "\nOutstanding Balance: " + CurrencyFormatter.format(customer.getTotalDebt()))
+                .setPositiveButton("Receive Payment", (dialog, which) -> showPaymentDialog(customer))
+                .setNegativeButton("Close", (dialog, which) -> dialog.dismiss())
+                .show();
+    }
+
+    private void showEditCustomerCreditDialog(CustomerEntity customer) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(requireContext());
+        View dialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_customer_form, null);
+        builder.setView(dialogView);
+
+        EditText etName = dialogView.findViewById(R.id.etCustomerName);
+        EditText etPhone = dialogView.findViewById(R.id.etCustomerPhone);
+        EditText etAddress = dialogView.findViewById(R.id.etCustomerAddress);
+
+        etName.setText(customer.getName());
+        etPhone.setText(customer.getPhone());
+        etAddress.setText(customer.getAddress());
+
+        builder.setTitle("Edit Customer Credit Profile")
+                .setPositiveButton("Update", (dialog, which) -> {
+                    String name = etName.getText().toString().trim();
+                    if (name.isEmpty()) {
+                        Toast.makeText(requireContext(), "Customer name cannot be empty", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    customer.setName(name);
+                    customer.setPhone(etPhone.getText().toString().trim());
+                    customer.setAddress(etAddress.getText().toString().trim());
+                    Toast.makeText(requireContext(), "Customer profile updated successfully", Toast.LENGTH_SHORT).show();
+                })
+                .setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss())
+                .show();
     }
 
     private void showPaymentDialog(CustomerEntity customer) {
